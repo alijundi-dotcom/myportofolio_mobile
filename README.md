@@ -1,3 +1,4 @@
+[![CI](https://github.com/alijundi-dotcom/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/alijundi-dotcom/myportofolio_mobile/actions/workflows/main.yaml)
 # myportofolio_mobile
 
 A new Flutter project.
@@ -161,3 +162,32 @@ ApiClient sebaiknya melempar ApiException daripada mengembalikan null agar penan
 build_apk bertugas mengompilasi proyek Flutter menjadi berkas instalasi Android (flutter build apk) setelah tahap pemeriksaan kode selesai, untuk memastikan aplikasi benar-benar dapat dibangun tanpa error kompilasi dan menghasilkan artefak .apk yang siap uji.
 
 Berkas *.g.dart dimasukkan ke gitignore untuk menghindari merge conflict, menjaga repositori git bersih, dan mencegah kode tidak sinkron.
+
+#### Tautan Backend & Deployment
+* **Repositori Backend Django:** `https://github.com/alijundi-dotcom/myportofolio`
+* **URL API Deployment (PWS):** `https://ali-jundi-myportofolio.pws.cs.ui.ac.id/` (contoh: `https://nama-app.pbp.cs.ui.ac.id`)
+* **Endpoint Terintegrasi:**
+  * Autentikasi: `POST /api/v1/auth/token/` dan `POST /api/v1/auth/logout/`
+  * Projects: `GET /api/v1/projects/` (publik) dan `POST /api/v1/projects/` (terautentikasi token)
+  * Musics: `GET /api/v1/musics/` (publik) dan `POST /api/v1/musics/` (terautentikasi token)
+
+#### Instruksi Setup & Menjalankan Aplikasi
+1. **Instalasi dependensi:**
+   ```bash
+   flutter pub get ```
+2. **Generate kode serialisasi JSON (*.g.dart):**
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs ```
+3. **Menjalankan aplikasi dengan konfigurasi API_BASE_URL:**
+    Terhubung ke Backend PWS (Production):
+    ```bash
+    flutter run -d chrome --dart-define=API_BASE_URL=<ali-jundi-myportofolio.pws.cs.ui.ac.id>
+    ```
+    Pengujian Lokal (Chrome / Web):
+    ```bash
+    flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000 ```
+    Pengujian Lokal (Android Emulator):
+    ```bash 
+    flutter run --dart-define=API_BASE_URL=[http://10.0.2.2:8000](http://10.0.2.2:8000)
+    ```
+
