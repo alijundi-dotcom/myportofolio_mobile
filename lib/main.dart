@@ -15,11 +15,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider<ApiClient>(
-          create: (_) => ApiClient(),
-        ),
+        Provider<ApiClient>(create: (_) => ApiClient()),
         ChangeNotifierProvider<AuthState>(
-          create: (context) => AuthState(context.read<ApiClient>())
+          create: (context) => AuthState(context.read<ApiClient>()),
         ),
       ],
       child: MaterialApp(
@@ -32,7 +30,7 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         home: MyHomePage(),
-      )
+      ),
     );
   }
 }

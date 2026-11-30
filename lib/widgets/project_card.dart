@@ -21,45 +21,41 @@ class ItemCard extends StatelessWidget {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!")),
+              SnackBar(
+                content: Text("Kamu telah menekan tombol ${item.name}!"),
+              ),
             );
-            // Navigate ke halaman yang sesuai
-            if (item.name == "Tambah Proyek") {
-              final allowed = await ensureLoggedIn(context);
-              if(!allowed || !context.mounted) return;
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const ProjectFormPage(),
-                ),
-              );
-            } else if (item.name == "Tambah Musik"){
-              final allowed = await ensureLoggedIn(context);
-              if(!allowed || !context.mounted) return;
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const MusicFormPage(),
-                ),
-              );
-            } else if(item.name == "Logout"){
-              final auth = context.read<AuthState>();
-              if (!auth.isLoggedIn) {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(content: Text("Kamu belum login.")),
-                  );
-                return;
-              } 
-              await auth.logout();
-              if (!context.mounted) return;
+          // Navigate ke halaman yang sesuai
+          if (item.name == "Tambah Proyek") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProjectFormPage()),
+            );
+          } else if (item.name == "Tambah Musik") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const MusicFormPage()),
+            );
+          } else if (item.name == "Logout") {
+            final auth = context.read<AuthState>();
+            if (!auth.isLoggedIn) {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  const SnackBar(content: Text("Berhasil logout")),
+                  const SnackBar(content: Text("Kamu belum login.")),
                 );
+              return;
             }
+            await auth.logout();
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(const SnackBar(content: Text("Berhasil logout")));
+          }
         },
         child: Container(
           padding: const EdgeInsets.all(8),
@@ -67,11 +63,7 @@ class ItemCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  item.icon,
-                  color: Colors.white,
-                  size: 30.0,
-                ),
+                Icon(item.icon, color: Colors.white, size: 30.0),
                 const Padding(padding: EdgeInsets.all(3)),
                 Text(
                   item.name,

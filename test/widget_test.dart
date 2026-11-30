@@ -21,9 +21,7 @@ void main() {
             create: (context) => AuthState(context.read<ApiClient>()),
           ),
         ],
-        child: MaterialApp(
-          home: MyHomePage(),
-        ),
+        child: MaterialApp(home: MyHomePage()),
       ),
     );
 

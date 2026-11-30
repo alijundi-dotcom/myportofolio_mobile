@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
-class MusicFormPage extends StatefulWidget{
+
+class MusicFormPage extends StatefulWidget {
   const MusicFormPage({super.key});
 
   @override
   State<MusicFormPage> createState() => _MusicFormPageState();
-
 }
-class _MusicFormPageState extends State<MusicFormPage>{
+
+class _MusicFormPageState extends State<MusicFormPage> {
   final _formKey = GlobalKey<FormState>();
 
   String _musicName = "";
@@ -22,24 +23,22 @@ class _MusicFormPageState extends State<MusicFormPage>{
     'Jawa',
     'Other',
   ];
-  bool _isValidUrl(String input){
+  bool _isValidUrl(String input) {
     final uri = Uri.tryParse(input);
-    return uri !=null && (uri.scheme =='http' || uri.scheme =='https')
-                      && uri.host.isNotEmpty;
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
   }
+
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text(
-            'Add Music Form',
-          ),
-        ),
+        title: const Center(child: Text('Add Music Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
-      
+
       drawer: const LeftDrawer(),
       body: Form(
         key: _formKey,
@@ -71,7 +70,7 @@ class _MusicFormPageState extends State<MusicFormPage>{
                   },
                 ),
               ),
-              
+
               // === Description ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -110,10 +109,12 @@ class _MusicFormPageState extends State<MusicFormPage>{
                   ),
                   initialValue: _category,
                   items: _categories
-                      .map((category) => DropdownMenuItem(
-                            value: category,
-                            child: Text(category),
-                          ))
+                      .map(
+                        (category) => DropdownMenuItem(
+                          value: category,
+                          child: Text(category),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -124,7 +125,6 @@ class _MusicFormPageState extends State<MusicFormPage>{
               ),
 
               // === Technologies ===
-            
 
               // === Musik Link ===
               Padding(
@@ -142,9 +142,9 @@ class _MusicFormPageState extends State<MusicFormPage>{
                       _musicLink = value!;
                     });
                   },
-                  validator: (String? value){
-                    if (value !=null && value.trim().isNotEmpty){
-                      if(!_isValidUrl(value.trim())){
+                  validator: (String? value) {
+                    if (value != null && value.trim().isNotEmpty) {
+                      if (!_isValidUrl(value.trim())) {
                         return "Format tidak valid. Gunakan http atau https";
                       }
                     }
@@ -152,7 +152,7 @@ class _MusicFormPageState extends State<MusicFormPage>{
                   },
                 ),
               ),
-              
+
               // === Tombol Simpan ===
               Align(
                 alignment: Alignment.bottomCenter,
@@ -160,8 +160,7 @@ class _MusicFormPageState extends State<MusicFormPage>{
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -187,12 +186,9 @@ class _MusicFormPageState extends State<MusicFormPage>{
                                   onPressed: () {
                                     Navigator.pop(context);
                                     _formKey.currentState!.reset();
-                                    
                                   },
                                 ),
                               ],
-                              
-                              
                             );
                           },
                         );
@@ -207,8 +203,6 @@ class _MusicFormPageState extends State<MusicFormPage>{
               ),
             ],
           ),
-
-          
         ),
       ),
     );

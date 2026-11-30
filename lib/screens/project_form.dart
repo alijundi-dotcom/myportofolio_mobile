@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
-class ProjectFormPage extends StatefulWidget{
+class ProjectFormPage extends StatefulWidget {
   const ProjectFormPage({super.key});
 
   @override
   State<ProjectFormPage> createState() => _ProjectFormPageState();
-
 }
-class _ProjectFormPageState extends State<ProjectFormPage>{
+
+class _ProjectFormPageState extends State<ProjectFormPage> {
   final _formKey = GlobalKey<FormState>();
 
   String _projectName = "";
@@ -25,18 +25,14 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
     'Other',
   ];
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text(
-            'Add Project Form',
-          ),
-        ),
+        title: const Center(child: Text('Add Project Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
-      
+
       drawer: const LeftDrawer(),
       body: Form(
         key: _formKey,
@@ -68,7 +64,7 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
                   },
                 ),
               ),
-              
+
               // === Description ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -107,10 +103,12 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
                   ),
                   initialValue: _category,
                   items: _categories
-                      .map((category) => DropdownMenuItem(
-                            value: category,
-                            child: Text(category),
-                          ))
+                      .map(
+                        (category) => DropdownMenuItem(
+                          value: category,
+                          child: Text(category),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -157,7 +155,7 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
                   },
                 ),
               ),
-              
+
               // === Tombol Simpan ===
               Align(
                 alignment: Alignment.bottomCenter,
@@ -165,8 +163,7 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -193,12 +190,9 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
                                   onPressed: () {
                                     Navigator.pop(context);
                                     _formKey.currentState!.reset();
-                                    
                                   },
                                 ),
                               ],
-                              
-                              
                             );
                           },
                         );
@@ -213,8 +207,6 @@ class _ProjectFormPageState extends State<ProjectFormPage>{
               ),
             ],
           ),
-
-          
         ),
       ),
     );
