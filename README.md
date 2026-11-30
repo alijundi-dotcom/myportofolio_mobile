@@ -163,6 +163,13 @@ build_apk bertugas mengompilasi proyek Flutter menjadi berkas instalasi Android 
 
 Berkas *.g.dart dimasukkan ke gitignore untuk menghindari merge conflict, menjaga repositori git bersih, dan mencegah kode tidak sinkron.
 
+link chat AI: https://gemini.google.com/share/d/1zMoccQeTPUIN_lp72nXW8BJBGiN4miCK?usp=sharing
+
+Peran AI: Membantu memahami Tugas 9, Memandu langkah-langkah, membantu debugging
+
+Kekurangan AI: Gemini sangat lambat dalam merespons. Dia juga kadang muter muter memberi jawaban. Bukan AI yang bagus untuk membantu pengerjaan coding
+
+
 #### Tautan Backend & Deployment
 * **Repositori Backend Django:** `https://github.com/alijundi-dotcom/myportofolio`
 * **URL API Deployment (PWS):** `https://ali-jundi-myportofolio.pws.cs.ui.ac.id/` (contoh: `https://nama-app.pbp.cs.ui.ac.id`)
