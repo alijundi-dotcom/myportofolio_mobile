@@ -16,7 +16,6 @@ class MusicDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            
             if (thumbnail.isNotEmpty) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),

@@ -99,6 +99,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       }
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -244,7 +245,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   },
                 ),
               ),
-               // === Project Image URL ===
+              // === Project Image URL ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -282,18 +283,18 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                     ),
                     onPressed: _isSubmitting ? null : _submit,
                     child: _isSubmitting
-                      ? const SizedBox(
-                        height: 18,
-                        width: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        )
-                      )
-                      : const Text(
-                          "Save",
-                          style: TextStyle(color: Colors.white),
-                    ),
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            "Save",
+                            style: TextStyle(color: Colors.white),
+                          ),
                   ),
                 ),
               ),
