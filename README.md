@@ -143,3 +143,21 @@ Model Gemini 4 Pemikiran Hidrogen
 Peran: Membantu memahami konsep, memberi petunjuk, dan membantu langkah langkah menyelesaikan Tugas.
 
 Kekurangan: tidak bisa akses langsung ke VSCode jadi aku harus upload berkas berkas yang mau dicek bagian errornya
+
+### Tugas 9
+1. Menggunakan json_annotation dan json_serializable jauh lebih aman karena bisa deteksi eror lebih awal, pemisahan tanggung jawab, otomatisasi konversi penamaan, dan kontrol field saat serialisasi.
+
+contoh: error validasi POST akibat id: null
+Tanpa @JsonKey(includeToJson: false), objek baru yang belum memiliki id akan mengirimkan "id": null di request body, yang dapat ditolak serializer DRF
+
+2. Metode build() di Flutter dapat dieksekusi berulang kali selama siklus hidup widget. Jika pemanggilan API diletakkan langsung di dalam build(), Flutter akan terus mengirim ulang permintaan HTTP ke server setiap kali widgt dibangun ulang. Dengan menyimpan di initState(), permintaan jaringan hanya dijalankan sekali saat widget pertama kali dibuat, dan pembaruan data selanjutnya dapat dikontrol secara eksplisit.
+
+ApiClient sebaiknya melempar ApiException daripada mengembalikan null agar penanganan state error jelas, membedakan data kosong dengan yang gagal, dan memberikan konteks yang lebih informatid seperti 401, 404, 405
+
+3. Aplikasi mobile FLutter tidak berjalan di dalam ekosistem browser yang mengelola cookie sesi dan token CSRF secara alamai, sehingga autentikasi berbasis token jauh lebih sesuai dan mudah dikelola di sisi klien mobile. SessionAuthentication tetap dipertahankan di Django agar halaman web, API DRF, dan panel admin django dapat berfungsi normal.
+
+4. build (very_good_workflows) berfungsi sebagai gerbang kualitas untuk verifikasi kode sebelum dibangun.  CI(Continous Integration).
+
+build_apk bertugas mengompilasi proyek Flutter menjadi berkas instalasi Android (flutter build apk) setelah tahap pemeriksaan kode selesai, untuk memastikan aplikasi benar-benar dapat dibangun tanpa error kompilasi dan menghasilkan artefak .apk yang siap uji.
+
+Berkas *.g.dart dimasukkan ke gitignore untuk menghindari merge conflict, menjaga repositori git bersih, dan mencegah kode tidak sinkron.

@@ -9,7 +9,7 @@ class Music {
     required this.description,
     required this.category,
     this.id,
-    this.thumbnail = '',
+    this.thumbnail,
   });
 
   factory Music.fromJson(Map<String, dynamic> json) => _$MusicFromJson(json);
@@ -25,8 +25,8 @@ class Music {
   @JsonKey(defaultValue: 'keren')
   final String category;
 
-  @JsonKey(defaultValue: '')
-  final String thumbnail;
+  @JsonKey(includeIfNull: false)
+  final String? thumbnail;
 
   Map<String, dynamic> toJson() => _$MusicToJson(this);
 }

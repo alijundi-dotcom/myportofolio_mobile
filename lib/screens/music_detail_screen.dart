@@ -8,6 +8,7 @@ class MusicDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final thumbnail = music.thumbnail ?? '';
     return Scaffold(
       appBar: AppBar(title: Text(music.title)),
       body: SingleChildScrollView(
@@ -15,11 +16,12 @@ class MusicDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (music.thumbnail.isNotEmpty) ...[
+            
+            if (thumbnail.isNotEmpty) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
-                  music.thumbnail,
+                  thumbnail,
                   width: double.infinity,
                   height: 200,
                   fit: BoxFit.cover,
@@ -35,7 +37,7 @@ class MusicDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Chip(label: Text(music.category)),
-            if (music.thumbnail.isNotEmpty) ...[
+            if (thumbnail.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text('URL Thumbnail/Audio: ${music.thumbnail}'),
             ],

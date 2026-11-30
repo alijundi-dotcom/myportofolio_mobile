@@ -19,7 +19,7 @@ class _MusicFormPageState extends State<MusicFormPage> {
 
   String _musicName = "";
   String _description = "";
-  String _category = "Lawas"; // default
+  String _category = "lawas"; // default
   String _musicLink = "";
   bool _isSubmitting = false;
 
@@ -48,11 +48,12 @@ class _MusicFormPageState extends State<MusicFormPage> {
 
     setState(() => _isSubmitting = true);
 
+    final trimmedLink = _musicLink.trim();
     final newMusic = Music(
       title: _musicName.trim(),
       description: _description.trim(),
       category: _category,
-      thumbnail: _musicLink.trim(),
+      thumbnail: trimmedLink.isEmpty ? null : trimmedLink,
     );
 
     try {
@@ -118,7 +119,7 @@ class _MusicFormPageState extends State<MusicFormPage> {
                 child: TextFormField(
                   decoration: InputDecoration(
                     hintText: "Judul Musik",
-                    labelText: "Judul PMusik",
+                    labelText: "Judul Musik",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
