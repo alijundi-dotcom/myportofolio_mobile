@@ -1,5 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+import 'package:myportofolio_mobile/models/music.dart';
+import 'package:myportofolio_mobile/screens/music_list_screen.dart';
+import 'package:myportofolio_mobile/services/api_client.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:provider/provider.dart';
 
 class MusicFormPage extends StatefulWidget {
   const MusicFormPage({super.key});
@@ -15,19 +21,79 @@ class _MusicFormPageState extends State<MusicFormPage> {
   String _description = "";
   String _category = "Lawas"; // default
   String _musicLink = "";
+  bool _isSubmitting = false;
 
-  final List<String> _categories = [
-    'Semangat',
-    'Lawas',
-    'Nasional',
-    'Jawa',
-    'Other',
-  ];
+  final Map<String, String> _categories = const {
+    'semangat': 'Semangat',
+    'lawas': 'Lawas',
+    'nasional': 'Nasional',
+    'keren': 'Keren',
+  };
   bool _isValidUrl(String input) {
     final uri = Uri.tryParse(input);
     return uri != null &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final loggedIn = await ensureLoggedIn(context);
+    if (!loggedIn || !mounted) return;
+
+    final authState = context.read<AuthState>();
+    final token = authState.token;
+    if (token == null) return;
+
+    setState(() => _isSubmitting = true);
+
+    final newMusic = Music(
+      title: _musicName.trim(),
+      description: _description.trim(),
+      category: _category,
+      thumbnail: _musicLink.trim(),
+    );
+
+    try {
+      await context.read<ApiClient>().createMusic(newMusic, token: token);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text('Musik berhasil disimpan!')),
+        );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(builder: (_) => const MusicListScreen()),
+      );
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.statusCode == 401) {
+        await authState.logout();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(
+              content: Text('Sesi berakhir (401). Silakan login kembali.'),
+            ),
+          );
+        await ensureLoggedIn(context);
+      } else {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text('Gagal menyimpan musik (HTTP ${e.statusCode}).'),
+            ),
+          );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
+    }
   }
 
   @override
@@ -108,17 +174,18 @@ class _MusicFormPageState extends State<MusicFormPage> {
                     ),
                   ),
                   initialValue: _category,
-                  items: _categories
+                  items: _categories.entries
                       .map(
-                        (category) => DropdownMenuItem(
-                          value: category,
-                          child: Text(category),
+                        (entry) => DropdownMenuItem(
+                          value: entry.key,
+                          child: Text(entry.value),
                         ),
                       )
                       .toList(),
                   onChanged: (String? newValue) {
+                    if (newValue == null) return;
                     setState(() {
-                      _category = newValue!;
+                      _category = newValue;
                     });
                   },
                 ),
@@ -162,42 +229,20 @@ class _MusicFormPageState extends State<MusicFormPage> {
                     style: ButtonStyle(
                       backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              title: const Text('Musik berhasil ditambahkan!'),
-                              content: SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('Nama Musik: $_musicName'),
-                                    Text('Deskripsi: $_description'),
-                                    Text('Kategori: $_category'),
-                                    Text('Tautan: $_musicLink'),
-                                  ],
-                                ),
-                              ),
-                              actions: [
-                                TextButton(
-                                  child: const Text('OK'),
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                    _formKey.currentState!.reset();
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      }
-                    },
-                    child: const Text(
-                      "Save",
-                      style: TextStyle(color: Colors.white),
-                    ),
+                    onPressed: _isSubmitting ? null : _submit,
+                    child: _isSubmitting
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            "Save",
+                            style: TextStyle(color: Colors.white),
+                          ),
                   ),
                 ),
               ),
