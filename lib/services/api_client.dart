@@ -96,10 +96,7 @@ class ApiClient {
         .toList();
   }
 
-  Future<Music> createMusic(
-    Music music, {
-    required String token,
-  }) async {
+  Future<Music> createMusic(Music music, {required String token}) async {
     final response = await _client.post(
       _uri('/api/v1/musics/'),
       headers: {

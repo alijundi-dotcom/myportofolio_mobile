@@ -23,9 +23,9 @@ class MyHomePage extends StatelessWidget {
   // Daftar Tombol Aksi
   final List<ItemHomepage> items = [
     ItemHomepage("Lihat Proyek", Icons.folder, Colors.blue),
-    ItemHomepage("Lihat Musik", Icons.folder, Colors.blue),
+    ItemHomepage("Lihat Musik", Icons.library_music, Colors.blue),
     ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
-    ItemHomepage("Tambah Musik", Icons.add_circle, Colors.green),
+    ItemHomepage("Tambah Musik", Icons.music_note, Colors.green),
 
     ItemHomepage("Logout", Icons.logout, Colors.red),
   ];

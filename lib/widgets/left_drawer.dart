@@ -69,11 +69,18 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.library_music_outlined),
             title: const Text('Add Music'),
             // Navigasi ke halaman tambah musik
-            onTap: () {
-              Navigator.pushReplacement(
+            onTap: () async {
+              Navigator.pop(context);
+              final allowed = await ensureLoggedIn(context);
+              if (!allowed || !context.mounted) return;
+              await Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const MusicFormPage()),
               );
+              // Navigator.pushReplacement(
+              //   context,
+              //   MaterialPageRoute(builder: (context) => const MusicFormPage()),
+              // );
             },
           ),
           const Divider(),

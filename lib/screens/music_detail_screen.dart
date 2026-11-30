@@ -30,9 +30,8 @@ class MusicDetailScreen extends StatelessWidget {
             ],
             Text(
               music.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Chip(label: Text(music.category)),
